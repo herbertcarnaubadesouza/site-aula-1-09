@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color tokens for dark purple gaming theme */
+  --background: oklch(0.08 0.02 285); /* Very dark purple background */
+  --foreground: oklch(0.95 0.01 285); /* Light purple-white text */
+  --card: oklch(0.12 0.03 285); /* Dark purple card background */
+  --card-foreground: oklch(0.95 0.01 285); /* Light text on cards */
+  --popover: oklch(0.08 0.02 285); /* Dark purple popover */
+  --popover-foreground: oklch(0.95 0.01 285); /* Light popover text */
+  --primary: oklch(0.65 0.25 285); /* Vibrant purple primary */
+  --primary-foreground: oklch(0.98 0 0); /* White text on primary */
+  --secondary: oklch(0.55 0.2 300); /* Violet secondary */
+  --secondary-foreground: oklch(0.98 0 0); /* White text on secondary */
+  --muted: oklch(0.15 0.02 285); /* Muted dark purple */
+  --muted-foreground: oklch(0.65 0.05 285); /* Muted purple text */
+  --accent: oklch(0.7 0.22 270); /* Bright purple accent */
+  --accent-foreground: oklch(0.98 0 0); /* White accent text */
+  --destructive: oklch(0.627 0.265 35.8); /* Keep orange for destructive */
+  --destructive-foreground: oklch(1 0 0); /* White destructive text */
+  --border: oklch(0.2 0.03 285); /* Dark purple border */
+  --input: oklch(0.15 0.02 285); /* Dark purple input */
+  --ring: oklch(0.65 0.25 285 / 0.5); /* Purple ring with opacity */
+  --chart-1: oklch(0.65 0.25 285); /* Purple chart color 1 */
+  --chart-2: oklch(0.55 0.2 300); /* Violet chart color 2 */
+  --chart-3: oklch(0.7 0.22 270); /* Bright purple chart color 3 */
+  --chart-4: oklch(0.45 0.15 285); /* Dark purple chart color 4 */
+  --chart-5: oklch(0.95 0.01 285); /* Light purple chart color 5 */
+  --radius: 0.5rem;
+  --sidebar: oklch(0.12 0.03 285); /* Dark purple sidebar */
+  --sidebar-foreground: oklch(0.95 0.01 285); /* Light sidebar text */
+  --sidebar-primary: oklch(0.65 0.25 285); /* Purple sidebar primary */
+  --sidebar-primary-foreground: oklch(0.98 0 0); /* White sidebar primary text */
+  --sidebar-accent: oklch(0.7 0.22 270); /* Purple sidebar accent */
+  --sidebar-accent-foreground: oklch(0.98 0 0); /* White sidebar accent text */
+  --sidebar-border: oklch(0.2 0.03 285); /* Dark purple sidebar border */
+  --sidebar-ring: oklch(0.65 0.25 285 / 0.5); /* Purple sidebar ring */
+}
+
+.dark {
+  /* Dark mode uses even darker purples for deeper gaming aesthetic */
+  --background: oklch(0.05 0.02 285); /* Even darker purple background */
+  --foreground: oklch(0.98 0.01 285); /* Brighter light text */
+  --card: oklch(0.08 0.03 285); /* Darker purple cards */
+  --card-foreground: oklch(0.98 0.01 285); /* Bright card text */
+  --popover: oklch(0.05 0.02 285); /* Darker popover */
+  --popover-foreground: oklch(0.98 0.01 285); /* Bright popover text */
+  --primary: oklch(0.7 0.28 285); /* Brighter purple for dark mode */
+  --primary-foreground: oklch(0.05 0.02 285); /* Dark text on bright primary */
+  --secondary: oklch(0.6 0.22 300); /* Brighter violet secondary */
+  --secondary-foreground: oklch(0.98 0 0); /* White secondary text */
+  --muted: oklch(0.12 0.02 285); /* Darker muted purple */
+  --muted-foreground: oklch(0.7 0.05 285); /* Brighter muted text */
+  --accent: oklch(0.75 0.25 270); /* Brighter purple accent */
+  --accent-foreground: oklch(0.05 0.02 285); /* Dark accent text */
+  --destructive: oklch(0.627 0.265 35.8); /* Keep orange destructive */
+  --destructive-foreground: oklch(0.98 0 0); /* White destructive text */
+  --border: oklch(0.15 0.03 285); /* Darker purple border */
+  --input: oklch(0.12 0.02 285); /* Darker purple input */
+  --ring: oklch(0.7 0.28 285 / 0.5); /* Brighter purple ring */
+  --chart-1: oklch(0.7 0.28 285); /* Brighter purple chart 1 */
+  --chart-2: oklch(0.6 0.22 300); /* Brighter violet chart 2 */
+  --chart-3: oklch(0.75 0.25 270); /* Brighter purple chart 3 */
+  --chart-4: oklch(0.7 0.05 285); /* Brighter muted chart 4 */
+  --chart-5: oklch(0.98 0.01 285); /* Bright chart 5 */
+  --sidebar: oklch(0.08 0.03 285); /* Darker sidebar */
+  --sidebar-foreground: oklch(0.98 0.01 285); /* Bright sidebar text */
+  --sidebar-primary: oklch(0.7 0.28 285); /* Brighter sidebar primary */
+  --sidebar-primary-foreground: oklch(0.05 0.02 285); /* Dark sidebar primary text */
+  --sidebar-accent: oklch(0.75 0.25 270); /* Brighter sidebar accent */
+  --sidebar-accent-foreground: oklch(0.05 0.02 285); /* Dark sidebar accent text */
+  --sidebar-border: oklch(0.15 0.03 285); /* Darker sidebar border */
+  --sidebar-ring: oklch(0.7 0.28 285 / 0.5); /* Brighter sidebar ring */
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Updated custom animations for gaming effects with purple glow */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(147, 51, 234, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(147, 51, 234, 0.7);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.animate-slide-in-up {
+  animation: slideInUp 0.6s ease-out;
+}
